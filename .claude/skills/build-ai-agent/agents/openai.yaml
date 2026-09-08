@@ -1,0 +1,4 @@
+interface:
+  display_name: "בונה סוכני AI"
+  short_description: "מראיין ובונה תיקיית סוכן מוכנה ל-Codex ול-Claude"
+  default_prompt: "השתמש ב-$build-ai-agent כדי לראיין אותי, להציג תוכנית ולאחר אישורי לבנות תיקיית סוכן מלאה שאפעיל באמצעות: אני רוצה להתחיל."
