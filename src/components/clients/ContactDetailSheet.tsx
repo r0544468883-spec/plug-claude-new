@@ -282,11 +282,11 @@ export function ContactDetailSheet({ contact, companyId, companyName, open, onOp
       <SheetContent side={isRTL ? 'left' : 'right'} className="w-full sm:max-w-lg overflow-y-auto" dir={isRTL ? 'rtl' : 'ltr'}>
         <SheetHeader className="mb-4">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-              <User className="w-6 h-6 text-primary" />
+            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-primary-foreground font-extrabold text-lg shrink-0">
+              {contact.full_name?.trim().charAt(0) || <User className="w-6 h-6" />}
             </div>
             <div>
-              <SheetTitle className="text-lg">{contact.full_name}</SheetTitle>
+              <SheetTitle className="text-xl font-extrabold tracking-tight">{contact.full_name}</SheetTitle>
               <p className="text-sm text-muted-foreground">{contact.role_title || companyName}</p>
             </div>
           </div>
@@ -342,7 +342,7 @@ export function ContactDetailSheet({ contact, companyId, companyName, open, onOp
             {conversations.length === 0 ? (
               <p className="text-sm text-muted-foreground text-center py-6">{isRTL ? 'אין שיחות מתועדות' : 'No conversations logged'}</p>
             ) : conversations.map(event => (
-              <div key={event.id} className="flex gap-3 p-3 rounded-lg bg-card border border-border">
+              <div key={event.id} className="flex gap-3 p-3 rounded-xl bg-card border border-border transition-colors hover:border-primary/30">
                 <div className="mt-0.5">{getEventIcon(event.event_type)}</div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
@@ -366,7 +366,7 @@ export function ContactDetailSheet({ contact, companyId, companyName, open, onOp
             {meetings.length === 0 ? (
               <p className="text-sm text-muted-foreground text-center py-6">{isRTL ? 'אין פגישות מתועדות' : 'No meetings logged'}</p>
             ) : meetings.map(event => (
-              <div key={event.id} className="flex gap-3 p-3 rounded-lg bg-card border border-border">
+              <div key={event.id} className="flex gap-3 p-3 rounded-xl bg-card border border-border transition-colors hover:border-primary/30">
                 <div className="mt-0.5"><Calendar className="w-4 h-4 text-primary" /></div>
                 <div className="flex-1 min-w-0">
                   <p className="font-medium text-sm">{event.title}</p>
