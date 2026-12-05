@@ -376,33 +376,37 @@ export function ClientsPage({ onViewClient }: ClientsPageProps) {
                 return (
                   <div
                     key={client.id}
-                    className="grid grid-cols-1 md:grid-cols-[2fr_1fr_1fr_1fr_1fr_80px] gap-2 px-4 py-3 border-t border-border hover:bg-primary/5 cursor-pointer transition-colors items-center"
+                    className="flex flex-col gap-2.5 md:grid md:grid-cols-[2fr_1fr_1fr_1fr_1fr_80px] md:gap-2 md:items-center px-4 py-3.5 md:py-3 border-t border-border hover:bg-primary/5 active:bg-primary/10 cursor-pointer transition-colors"
                     onClick={() => onViewClient(client.id)}
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                      <div className="w-10 h-10 md:w-9 md:h-9 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
                         {client.logo_url || client.logo_scraped_url ? (
                           <img src={client.logo_url || client.logo_scraped_url || ''} alt="" className="w-7 h-7 rounded object-contain" />
                         ) : (
                           <Building2 className="w-4 h-4 text-primary" />
                         )}
                       </div>
-                      <div className="min-w-0">
-                        <p className="font-semibold text-sm truncate">{client.name}</p>
+                      <div className="min-w-0 flex-1">
+                        <p className="font-semibold text-[15px] md:text-sm truncate">{client.name}</p>
                         {client.industry && <p className="text-xs text-muted-foreground truncate">{client.industry}</p>}
                       </div>
+                      <div className="md:hidden shrink-0">{getStatusBadge(client.lead_status)}</div>
                     </div>
-                    <div className="flex items-center">{getStatusBadge(client.lead_status)}</div>
-                    <div className="flex items-center gap-1.5 text-sm">
-                      <Activity className="w-3.5 h-3.5 text-muted-foreground" />
-                      <span>{activeJobs} {isRTL ? 'פעילים' : 'active'}</span>
+                    {/* On mobile these flow as a compact stat row; on desktop `contents` drops them into the grid columns. */}
+                    <div className="flex items-center flex-wrap gap-x-4 gap-y-1.5 ps-[52px] md:ps-0 md:contents">
+                      <div className="hidden md:flex items-center">{getStatusBadge(client.lead_status)}</div>
+                      <div className="flex items-center gap-1.5 text-[13px] md:text-sm text-muted-foreground md:text-foreground">
+                        <Activity className="w-3.5 h-3.5 text-muted-foreground" />
+                        <span>{activeJobs} {isRTL ? 'פעילים' : 'active'}</span>
+                      </div>
+                      <div className="text-[13px] md:text-sm font-semibold md:font-medium">₪{(client.historical_value || 0).toLocaleString()}</div>
+                      <div className="flex items-center gap-2">
+                        <Progress value={health} className="h-1.5 w-16 md:flex-1 md:max-w-[60px]" />
+                        <span className={`text-xs font-semibold ${getHealthColor(health)}`}>{health}</span>
+                      </div>
                     </div>
-                    <div className="text-sm font-medium">₪{(client.historical_value || 0).toLocaleString()}</div>
-                    <div className="flex items-center gap-2">
-                      <Progress value={health} className="h-1.5 flex-1 max-w-[60px]" />
-                      <span className={`text-xs font-semibold ${getHealthColor(health)}`}>{health}</span>
-                    </div>
-                    <div className="flex justify-end">
+                    <div className="hidden md:flex justify-end">
                       <Button variant="ghost" size="sm" className="text-xs">{isRTL ? 'צפה' : 'View'}</Button>
                     </div>
                   </div>
