@@ -207,9 +207,9 @@ export function ClientsPage({ onViewClient }: ClientsPageProps) {
   return (
     <div className="space-y-6" dir={isRTL ? 'rtl' : 'ltr'} data-tour="clients-list">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <h2 className="text-2xl font-bold flex items-center gap-3">
-          <Building2 className="w-6 h-6 text-primary" />
-          {isRTL ? 'הלקוחות שלי' : 'My Clients'}
+        <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight flex items-center gap-3">
+          <span className="grid place-items-center w-9 h-9 rounded-xl bg-primary/10 text-primary shrink-0"><Building2 className="w-5 h-5" /></span>
+          <span className="bg-gradient-to-l from-primary to-accent bg-clip-text text-transparent">{isRTL ? 'הלקוחות שלי' : 'My Clients'}</span>
         </h2>
         <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
           <DialogTrigger asChild>
@@ -318,9 +318,9 @@ export function ClientsPage({ onViewClient }: ClientsPageProps) {
               { label: isRTL ? 'לידים' : 'Leads', value: stats.leads, icon: Users, color: 'text-amber-500' },
               { label: isRTL ? 'הכנסות' : 'Revenue', value: `₪${stats.totalRevenue.toLocaleString()}`, icon: DollarSign, color: 'text-primary' },
             ].map((stat) => (
-              <Card key={stat.label} className="bg-card border-border">
+              <Card key={stat.label} className="bg-card border-border rounded-2xl transition-all hover:border-primary/35 hover:shadow-[0_12px_30px_-18px_hsl(var(--primary)/0.5)]">
                 <CardContent className="p-3 flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-primary/10"><stat.icon className="w-4 h-4 text-primary" /></div>
+                  <div className="p-2 rounded-xl bg-primary/10"><stat.icon className="w-4 h-4 text-primary" /></div>
                   <div>
                     <p className={`text-lg font-bold ${stat.color}`}>{stat.value}</p>
                     <p className="text-xs text-muted-foreground">{stat.label}</p>
@@ -361,7 +361,7 @@ export function ClientsPage({ onViewClient }: ClientsPageProps) {
               </CardContent>
             </Card>
           ) : (
-            <div className="border border-border rounded-lg overflow-hidden">
+            <div className="border border-border rounded-2xl overflow-hidden bg-card/40">
               <div className="hidden md:grid grid-cols-[2fr_1fr_1fr_1fr_1fr_80px] gap-2 px-4 py-2.5 bg-muted/50 text-xs font-medium text-muted-foreground">
                 <span>{isRTL ? 'חברה' : 'Company'}</span>
                 <span>{isRTL ? 'סטטוס' : 'Status'}</span>
@@ -376,7 +376,7 @@ export function ClientsPage({ onViewClient }: ClientsPageProps) {
                 return (
                   <div
                     key={client.id}
-                    className="grid grid-cols-1 md:grid-cols-[2fr_1fr_1fr_1fr_1fr_80px] gap-2 px-4 py-3 border-t border-border hover:bg-muted/30 cursor-pointer transition-colors items-center"
+                    className="grid grid-cols-1 md:grid-cols-[2fr_1fr_1fr_1fr_1fr_80px] gap-2 px-4 py-3 border-t border-border hover:bg-primary/5 cursor-pointer transition-colors items-center"
                     onClick={() => onViewClient(client.id)}
                   >
                     <div className="flex items-center gap-3 min-w-0">
